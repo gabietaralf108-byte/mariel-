@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Please don’t ignore me</title>
+<meta name="claude:search" content="A playful pastel pink web page that begs someone not to ignore you, with just Yes and No buttons. Clicking No makes the face turn sadder and rains crying emojis; Yes triggers a celebration. Like a cute guilt-trip or text-me-back page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#fbeff2; --card:#ffffff; --ink:#3b2a30; --muted:#8c6f78; --rose:#d6336c; --rose-soft:#fde2ea;
+  --rose-line:#f5c2d1; --yes:#16c25b; --yes-ink:#ffffff; --shadow:rgba(214,51,108,.18);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#241419; --card:#33212a; --ink:#fbe9ef; --muted:#c79aa9; --rose:#ff6b9a; --rose-soft:#4a2a36;
+    --rose-line:#6a3a4b; --shadow:rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#241419; --card:#33212a; --ink:#fbe9ef; --muted:#c79aa9; --rose:#ff6b9a; --rose-soft:#4a2a36;
+  --rose-line:#6a3a4b; --shadow:rgba(0,0,0,.4);
+}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  display:flex;overflow-y:auto;overflow-x:hidden}
+.stage{width:100%;margin:auto;padding:20px;display:grid;place-items:center;position:relative;z-index:2}
+.card{position:relative;width:min(420px,100%);background:var(--card);border-radius:28px;padding:56px 28px 28px;
+  text-align:center;box-shadow:0 18px 50px var(--shadow);animation:pop .35s ease-out}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(8px)}to{opacity:1;transform:none}}
+.badge{position:absolute;left:50%;top:-30px;transform:translateX(-50%);width:60px;height:60px;border-radius:50%;
+  background:var(--rose);display:grid;place-items:center;font-size:28px;box-shadow:0 8px 20px var(--shadow)}
+h1{margin:0 0 8px;font-size:1.65rem;line-height:1.2;font-weight:800;color:var(--rose)}
+.sub{margin:0 0 24px;color:var(--muted);font-size:.95rem}
+.row{display:flex;gap:12px;justify-content:center;align-items:center;min-height:64px;position:relative}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:12px 22px;font-weight:700;color:var(--rose);
+  background:var(--rose-soft);transition:transform .15s ease,background .15s}
+button:focus-visible,input:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.yes{background:var(--yes);color:var(--yes-ink);transform-origin:center;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.primary{background:var(--rose);color:#fff;width:100%;padding:14px;font-size:1rem}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+.taunt{min-height:1.4em;margin:14px 0 0;font-size:.85rem;color:var(--rose);font-style:italic}
+.hearts{font-size:2.4rem;letter-spacing:6px;margin-bottom:6px}
+.big{font-size:2.3rem;font-weight:800;letter-spacing:.5px;margin:0 0 10px;
+  background:linear-gradient(90deg,#d6336c,#a63cd9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:6px}
+.opt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 8px;border:2px solid transparent;
+  background:var(--rose-soft);font-size:.85rem;color:var(--ink)}
+.opt .e{font-size:1.6rem}
+.opt[aria-pressed="true"]{border-color:var(--rose);background:var(--card);box-shadow:0 6px 16px var(--shadow);transform:translateY(-2px)}
+input{width:100%;font:inherit;padding:14px;border-radius:14px;border:2px solid var(--rose-line);background:var(--card);
+  color:var(--ink);margin-bottom:14px}
+.check{width:60px;height:60px;border-radius:50%;background:var(--yes);color:#fff;display:grid;place-items:center;
+  font-size:28px;margin:-86px auto 16px;box-shadow:0 8px 20px rgba(22,194,91,.35)}
+.sum{text-align:left;margin:18px 0;display:grid;gap:10px}
+.sum div{display:flex;gap:12px;align-items:center;background:var(--rose-soft);border-radius:14px;padding:10px 14px}
+.sum .e{font-size:1.3rem}
+.sum small{display:block;color:var(--muted);font-size:.75rem}
+.sum b{font-size:.95rem;overflow-wrap:anywhere}
+.ghost{background:transparent;color:var(--muted);font-weight:500;font-size:.85rem;margin-top:6px}
+.bits{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.bit{position:absolute;top:-30px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.6}}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
+.row{flex-wrap:wrap}
+.yes{transition:font-size .25s cubic-bezier(.3,1.5,.5,1),padding .25s,border-radius .25s}
+.bump{animation:bump .3s}
+@keyframes bump{40%{transform:scale(1.12)}}
+.meme{margin:16px auto 0;width:100%;max-width:300px;border-radius:16px;padding:12px 8px;background:#1d1d24;
+  display:grid;gap:4px;justify-items:center;animation:pop .3s ease-out}
+.meme .mt,.meme .mb{font-family:Impact,"Arial Black",system-ui,sans-serif;font-weight:900;color:#fff;font-size:1.15rem;
+  letter-spacing:.5px;text-align:center;line-height:1.1;
+  text-shadow:-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000}
+.meme .me{font-size:4rem;line-height:1.1}
+@media (prefers-reduced-motion:reduce){.bump{animation:none}.meme{animation:none}.shake{animation:none}.card{animation:none}.bit{display:none}.yes{transition:none}}
+</style>
+</head>
+<body>
+<div class="bits" id="bits" aria-hidden="true"></div>
+<main class="stage" id="stage"></main>
+<script>
+// ✏️ Change this line to personalise the page
+var NAME = "Mariel";
+
+var stage = document.getElementById("stage");
+var noCount = 0, yesStep = 0;
+
+var faces = ["🥺","😢","😭","💔","😭"];
+var lines = [
+  "",
+  "That one hurt a little… 😢",
+  "Please? I’ll be so sad 😭",
+  "My heart just broke 💔",
+  "I’m crying into my pillow 😭",
+  "Still no? I’ll just sit here and wait 🥀",
+  "You can still say ok… 🥺"
+];
+var sad = ["😢","😭","💔","🥺","😞","🥀"];
+var yesLabels = ["Ok 💝","Okay 💝","Okiee 💝"];
+
+// Meme-style cards (drawn with emoji + captions, so no outside images are needed)
+var memes = [
+  {e:"😿", top:"SAD CAT", bot:"WAITING FOR YOUR TEXT"},
+  {e:"🐹", top:"SAD HAMSTER", bot:"I JUST WANTED A REPLY"},
+  {e:"🎻😭", top:"PLAY THE SAD VIOLIN", bot:"SHE LEFT ME ON READ"},
+  {e:"🔥🐶🔥", top:"THIS IS FINE", bot:"(IT’S NOT FINE)"},
+  {e:"🥹👉👈", top:"ME ASKING NICELY", bot:"FOR THE LAST TIME"},
+  {e:"💔😭💔", top:"CRYING IN THE CLUB", bot:"BECAUSE YOU SAID NO"},
+  {e:"🫠", top:"ME AFTER", bot:"BEING IGNORED"}
+];
+
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML;}
+function bits(list,n){
+  var box=document.getElementById("bits");
+  for(var i=0;i<n;i++){
+    var s=document.createElement("span");s.className="bit";
+    s.textContent=list[i%list.length];
+    s.style.left=Math.random()*100+"%";
+    s.style.fontSize=(16+Math.random()*20)+"px";
+    s.style.animationDuration=(2.5+Math.random()*3)+"s";
+    s.style.animationDelay=(Math.random()*1)+"s";
+    box.appendChild(s);
+    setTimeout(function(el){return function(){el.remove();};}(s),7000);
+  }
+}
+
+function ask(){
+  stage.innerHTML='<section class="card" id="card"><div class="badge" id="face">🥺</div>'+
+    '<h1>Hey '+esc(NAME)+', please don’t ignore me</h1>'+
+    '<p class="sub">Will you text me back?</p>'+
+    '<div class="row" id="row"><button class="yes" id="yes">'+yesLabels[0]+'</button><button id="no">No</button></div>'+
+    '<p class="taunt" id="taunt" aria-live="polite"></p><div id="meme"></div></section>';
+  var card=document.getElementById("card"), face=document.getElementById("face");
+  var taunt=document.getElementById("taunt"), yes=document.getElementById("yes"), no=document.getElementById("no");
+  var meme=document.getElementById("meme");
+
+  yes.onclick=function(){
+    yesStep++;
+    if(yesStep>=yesLabels.length){thanks();return;}
+    yes.textContent=yesLabels[yesStep];
+    yes.classList.remove("bump");void yes.offsetWidth;yes.classList.add("bump");
+    bits(["💖","💗","✨"],10);
+  };
+
+  no.onclick=function(){
+    noCount++;
+    face.textContent=faces[Math.min(noCount,faces.length-1)];
+    taunt.textContent=lines[Math.min(noCount,lines.length-1)];
+    // the Ok button gets bigger every time No is clicked
+    var k=Math.min(noCount,8);
+    yes.style.fontSize=(1+k*0.28)+"rem";
+    yes.style.padding=(12+k*5)+"px "+(22+k*8)+"px";
+    yes.style.borderRadius=(14+k*2)+"px";
+    var m=memes[(noCount-1)%memes.length];
+    meme.innerHTML='<div class="meme"><div class="mt">'+esc(m.top)+'</div><div class="me">'+m.e+'</div><div class="mb">'+esc(m.bot)+'</div></div>';
+    card.classList.remove("shake");void card.offsetWidth;card.classList.add("shake");
+    card.style.filter="saturate("+Math.max(1-noCount*0.12,.3)+")";
+    bits(sad,12+noCount*4);
+  };
+}
+
+function thanks(){
+  stage.innerHTML='<section class="card"><div class="hearts">💗❤️💗</div><div class="big">THANK YOU!!!</div>'+
+    '<p class="sub" style="margin-bottom:6px">You just made my whole day.</p>'+
+    '<p class="taunt" style="margin:0">Okiee, I’ll be waiting for that text 💌</p></section>';
+  bits(["💖","💗","✨","🎉","💕","🌸"],42);
+}
+
+ask();
+</script>
+</body>
+</html>
